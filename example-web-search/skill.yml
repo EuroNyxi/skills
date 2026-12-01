@@ -1,0 +1,32 @@
+schema: 1
+
+id: example-web-search
+name: "Web Search (Example)"
+version: 0.1.0
+description: "Example skill: answers questions using the Mojeek Search API. Serves as a reference for skill authors."
+author: "EuroNyxi"
+license: MIT
+tags: [search, example]
+
+instructions:
+  default: instructions/main.md
+  variants:
+    - models: ["zai-org/*"]
+      file: instructions/glm.md
+
+permissions:
+  shell: none
+  network:
+    - "https://www.mojeek.com/api/*"
+  mcp: []
+
+secrets:
+  - name: mojeek-api-key
+    label: "Mojeek Search API key"
+    description: "API key from https://www.mojeek.com/services/api/web-search/ — required for search queries."
+    required: true
+
+requirements:
+  euronyxi: ">=0.1"
+  services: []
+  notes: "Requires a Mojeek API key (see secrets)."

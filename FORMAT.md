@@ -57,13 +57,30 @@ wins. If no variant matches, `default` is used. `default` is therefore always re
 ### Permissions
 
 Skills declare what they are allowed to do. Permissions are enforced by the EuroNyxi
-runtime, not by the skill itself.
+runtime, not by the skill itself. Grant the least privilege that still works.
 
 | Field      | Type     | Required | Description |
 |------------|----------|----------|-------------|
 | `shell`    | enum     | yes      | `none`, `restricted`, or `full`. `restricted` and `full` require the sandboxed shell (EuroNyxi issue #47). |
-| `network`  | string[] | yes (may be empty) | URL patterns the skill may access, e.g. `https://api.qwant.com/*`. |
+| `network`  | string[] | yes (may be empty) | URL patterns the skill may access, e.g. `https://www.mojeek.com/api/*`. |
 | `mcp`      | string[] | yes (may be empty) | MCP tools the skill requires (see EuroNyxi issue #46). |
+
+### Secrets
+
+If a skill needs its own credentials (e.g. a third-party API key), it declares them
+here. EuroNyxi prompts for every required secret during skill installation and stores
+the values encrypted on the user's installation. A skill never sees the secrets of
+other skills, and secrets are never written into instruction files.
+
+| Field          | Type   | Required | Description |
+|----------------|--------|----------|-------------|
+| `name`         | string | yes      | Storage slug (lowercase, `a-z0-9-`), unique within the skill. |
+| `label`        | string | yes      | Human-readable name, shown in the installation prompt. |
+| `description`  | string | yes      | Explains what the secret is for and where to get it (ideally with a URL). |
+| `required`     | bool   | yes      | `false` makes the secret optional at installation time. |
+
+The skill's `README.md` must additionally explain each secret in prose: what it is
+needed for, where to obtain it, and what happens if it is not provided.
 
 ### Requirements
 
@@ -89,7 +106,8 @@ keep working across format changes.
 Each skill's `README.md` explains for humans:
 
 - what the skill does and when to use it,
-- requirements and setup steps (API keys, services),
+- requirements and setup steps,
+- every declared secret: what it is, where to get it, and what happens without it,
 - usage examples,
 - (optional) screenshots.
 
@@ -100,10 +118,12 @@ The skill loader rejects a skill when any of the following is true:
 1. `schema` is unknown or unsupported.
 2. Required fields are missing or have the wrong type.
 3. `id` does not match the directory name, or contains invalid characters.
-4. `version` or the `euronyxi` constraint is not a valid SemVer expression.
+4. `version` is not a valid SemVer string, or `requirements.euronyxi` is not a valid version constraint.
 5. A referenced instruction file does not exist inside the skill directory.
 6. A file path escapes the skill directory (`..`, absolute paths).
 7. A `network` entry is not a valid URL pattern.
+8. A secret has a missing or invalid `name` or `label`, a duplicate `name`, or an invalid `description`.
+9. A variant has no `models` filter or no `file`.
 
 ## Complete example
 
@@ -113,7 +133,7 @@ schema: 1
 id: web-search
 name: "Web Search"
 version: 0.1.0
-description: "Searches the web with Qwant and summarizes the results."
+description: "Searches the web via the Mojeek Search API and summarizes the results."
 author: "André Scholz"
 license: MIT
 tags: [search, web]
@@ -129,11 +149,22 @@ instructions:
 permissions:
   shell: none
   network:
-    - "https://api.qwant.com/*"
+    - "https://www.mojeek.com/api/*"
   mcp: []
+
+secrets:
+  - name: mojeek-api-key
+    label: "Mojeek Search API key"
+    description: "API key from https://www.mojeek.com/services/api/web-search/ — required for search queries."
+    required: true
 
 requirements:
   euronyxi: ">=0.1"
   services: []
-  notes: "Requires a Qwant API key in the agent settings."
+  notes: "Requires a Mojeek API key (see secrets)."
 ```
+
+> Note on search providers: Qwant does not grant API licenses for use outside its own
+> services (see their terms of service). Do not build skills on undocumented Qwant
+> endpoints. Prefer providers with an official API (e.g. Mojeek) or self-hosted
+> software (e.g. SearXNG).

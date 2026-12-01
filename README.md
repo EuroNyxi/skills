@@ -1,28 +1,51 @@
 # EuroNyxi Skills
 
-Community skill repository for EuroNyxi, the European sovereign AI assistant.
+The community skill repository for EuroNyxi, the European sovereign AI assistant.
+Skills published here can be browsed and installed from EuroNyxi via the skill
+marketplace; sideloaded local skills follow the same format.
 
-Skills published here can be browsed and installed by EuroNyxi installations via the
-skill marketplace. Sideloaded local skills follow the same format.
+## What is a skill?
 
-## Skill format
+A skill teaches your EuroNyxi agent a new capability: web search, document
+summarization, home automation, anything expressible as instructions. Each skill is
+a directory containing a `skill.yml` manifest, a `README.md`, and one or more
+Markdown instruction files. Skills declare their permissions and secrets explicitly;
+the EuroNyxi runtime enforces both.
 
-Each skill is a directory containing a `skill.yml` manifest, a `README.md`, and at
-least one instruction file. Model-specific instruction variants are supported.
+## Documentation
 
-The complete, normative specification lives in [FORMAT.md](./FORMAT.md). The current
-format version is **schema 1**.
+| Document | Content |
+|----------|---------|
+| [FORMAT.md](./FORMAT.md) | Normative skill format specification (schema 1) — all manifest fields, validation rules, versioning policy |
+| [WRITING-SKILLS.md](./WRITING-SKILLS.md) | Practical guide for skill authors: instructions, model variants, permissions, secrets, checklists |
+| [example-web-search/](./example-web-search/) | A complete, commented example skill |
+
+## How skills work in EuroNyxi
+
+1. **Install:** via the marketplace (from this repository) or by sideloading a local
+   directory. If the skill declares secrets (e.g. an API key), EuroNyxi asks for them
+   during installation and stores them encrypted.
+2. **Enable:** skills are enabled per agent configuration, so each agent uses only
+   the skills it needs.
+3. **Run:** instruction files are injected into the agent's context; requested
+   permissions (network, shell, MCP tools) are enforced by the runtime.
+4. **Model variants:** skills can ship tuned instructions per model family; the
+   variant matching the agent's active model wins.
 
 ## Publishing a skill
 
-1. Create a directory named like your skill `id`.
-2. Add a `skill.yml` manifest following [FORMAT.md](./FORMAT.md).
-3. Add a `README.md` explaining what the skill does and what it needs.
-4. Add your instruction files under `instructions/`.
-5. Open a pull request.
+1. Fork this repository.
+2. Create a directory named like your skill `id`.
+3. Add a `skill.yml` manifest following [FORMAT.md](./FORMAT.md) — start from
+   [example-web-search](./example-web-search/) if unsure.
+4. Add a `README.md` and your instruction files (see
+   [WRITING-SKILLS.md](./WRITING-SKILLS.md)).
+5. Open a pull request. Reviews check format validity and least-privilege
+   permissions.
 
 ## Status
 
-Bootstrap in progress. The skill loader and marketplace integration are being
+Bootstrap in progress. The skill loader, marketplace and sideloading are being
 implemented in the main application
-(see [EuroNyxi/laravel-app](https://github.com/EuroNyxi/laravel-app), issues #45, #46, #48, #49).
+(see [EuroNyxi/laravel-app](https://github.com/EuroNyxi/laravel-app), issues
+#45, #46, #47, #48, #49).
