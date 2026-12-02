@@ -8,7 +8,7 @@ marketplace; sideloaded local skills follow the same format.
 
 A skill teaches your EuroNyxi agent a new capability: web search, document
 summarization, home automation, anything expressible as instructions. Each skill is
-a directory containing a `skill.yml` manifest, a `README.md`, and one or more
+a directory containing a \`skill.yml\` manifest, a \`README.md\`, and one or more
 Markdown instruction files. Skills declare their permissions and secrets explicitly;
 the EuroNyxi runtime enforces both.
 
@@ -19,6 +19,7 @@ the EuroNyxi runtime enforces both.
 | [FORMAT.md](./FORMAT.md) | Normative skill format specification (schema 1) — all manifest fields, validation rules, versioning policy |
 | [WRITING-SKILLS.md](./WRITING-SKILLS.md) | Practical guide for skill authors: instructions, model variants, permissions, secrets, checklists |
 | [example-web-search/](./example-web-search/) | A complete, commented example skill |
+| [example-datetime/](./example-datetime/) | Reference skill using the sandboxed shell |
 
 ## How skills work in EuroNyxi
 
@@ -35,13 +36,25 @@ the EuroNyxi runtime enforces both.
 ## Publishing a skill
 
 1. Fork this repository.
-2. Create a directory named like your skill `id`.
-3. Add a `skill.yml` manifest following [FORMAT.md](./FORMAT.md) — start from
+2. Create a directory named like your skill \`id\`.
+3. Add a \`skill.yml\` manifest following [FORMAT.md](./FORMAT.md) — start from
    [example-web-search](./example-web-search/) if unsure.
-4. Add a `README.md` and your instruction files (see
+4. Add a \`README.md\` and your instruction files (see
    [WRITING-SKILLS.md](./WRITING-SKILLS.md)).
-5. Open a pull request. Reviews check format validity and least-privilege
+5. Validate locally: \`pip install pyyaml && python3 scripts/validate_skills.py\`
+   (CI runs the same validation on every pull request).
+6. Open a pull request. Reviews check format validity and least-privilege
    permissions.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full workflow.
+
+## License
+
+This repository is licensed under **AGPL-3.0** — see [LICENSE](./LICENSE).
+Individual skills declare their own license via the SPDX \`license\` field in their
+manifest.
 
 ## Status
 

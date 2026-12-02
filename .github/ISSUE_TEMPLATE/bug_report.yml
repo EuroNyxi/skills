@@ -1,0 +1,43 @@
+name: Skill bug report
+description: Report a skill in this repository that is not working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please do not paste API keys, passwords or other secrets.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill is affected?
+      description: The skill directory name (e.g. example-web-search).
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: EuroNyxi version, skill version, model used.
+      value: |
+        - EuroNyxi version:
+        - Skill version:
+        - Model:
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Logs, screenshots, or anything else helpful (redact secrets).

@@ -1,0 +1,27 @@
+name: New skill request
+description: Propose a new skill for the EuroNyxi marketplace
+labels: [enhancement]
+body:
+  - type: textarea
+    id: capability
+    attributes:
+      label: What should the skill do?
+      description: Describe the capability and when the agent should use it.
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Required permissions
+      description: Which network hosts, shell access, or MCP tools would it need?
+    validations:
+      required: true
+  - type: textarea
+    id: secrets
+    attributes:
+      label: Required secrets
+      description: Which credentials would users need (API keys, tokens)? Where do they get them?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
