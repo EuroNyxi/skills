@@ -1,0 +1,23 @@
+schema: 1
+id: example-datetime
+name: "Date & Time Awareness"
+version: 0.1.0
+description: "Example skill: answers date and time questions (what day is it, what time is it in another city) using the sandboxed shell instead of guessing."
+author: "EuroNyxi"
+license: MIT
+tags: [datetime, time, date, timezone, example]
+
+instructions:
+  default: instructions/main.md
+
+permissions:
+  shell: restricted
+  network: []
+  mcp: []
+
+secrets: []
+
+requirements:
+  euronyxi: ">=0.1"
+  services: ["sandbox"]
+  notes: "Requires the sandboxed shell (SANDBOX_ENABLED) with the timezone database mounted (SANDBOX_MOUNT_ZONEINFO, default on)."
